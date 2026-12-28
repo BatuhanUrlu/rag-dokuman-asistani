@@ -1,59 +1,35 @@
 # RAG Doküman Asistanı
 
-Bir metin dosyasındaki bilgilere dayanarak Türkçe soruları cevaplayan küçük bir RAG (Retrieval-Augmented Generation) uygulaması. LangChain, FAISS ve Google Gemini kullanır. Ağustos 2026'da katıldığım Roketsan Level Up AI atölyesindeki çalışmaya dayanır.
+Bir dokümanı okuyup onunla ilgili soruları cevaplayan küçük bir asistan. LangChain, FAISS ve Gemini kullanıyor. Cevap dokümanda yoksa uydurmak yerine "Bu bilgi dokümanda bulunmuyor." diyor.
 
-## Nasıl çalışır
+Ağustos 2026'da katıldığım Roketsan Level Up AI atölyesindeki çalışmaya dayanıyor. Atölyedeki dokümanı koymadım, yerine kurgusal bir örnek var (`ornek_dokuman.txt`).
 
-1. `create_vector_db.py` metin dosyasını okur, 600 karakterlik (100 karakter örtüşmeli) parçalara böler, `gemini-embedding-001` ile vektöre çevirir ve FAISS indeksini `faiss_index/` klasörüne kaydeder.
-2. `rag.py` soruya en benzer 3 parçayı bulur ve bunları soruyla birlikte `gemini-3.5-flash-lite` modeline verir. Modelden yalnızca bu parçalara göre cevap vermesi, cevap yoksa "Bu bilgi dokümanda bulunmuyor." demesi istenir.
+## Nasıl çalışıyor
 
-| Dosya | Görev |
-|---|---|
-| `main.py` | Gemini bağlantısını deneyen basit örnek (RAG içermez) |
-| `create_vector_db.py` | Vektör veritabanını oluşturur |
-| `rag.py` | Komut satırından alınan soruyu dokümana göre cevaplar |
-| `tools.py` | Genel soru ve doküman sorusu için iki LangChain aracı (tool) tanımlar |
-| `ornek_dokuman.txt` | Kurgusal örnek doküman |
+1. `create_vector_db.py` dokümanı 600 karakterlik parçalara bölüyor, vektöre çevirip FAISS'e kaydediyor.
+2. `rag.py` soruya en yakın 3 parçayı bulup Gemini'ye veriyor. Gemini yalnızca bu parçalara bakarak cevaplıyor.
 
-## Veri
-
-`ornek_dokuman.txt` bu depo için yazılmış, tamamen kurgusal bir metindir. Anlattığı ürün gerçek değildir.
+`tools.py` içinde genel sorular ve doküman soruları için iki LangChain aracı var. `main.py` sadece Gemini bağlantısını deniyor.
 
 ## Çalıştırma
 
 ```
-python -m venv venv
-venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-`.env.example` dosyasını `.env` adıyla kopyalayıp kendi `GOOGLE_API_KEY` değerinizi yazın. Ardından proje klasöründe:
+`.env.example` dosyasını `.env` diye kopyalayıp kendi `GOOGLE_API_KEY` değerini yaz. Sonra:
 
 ```
 python create_vector_db.py
 python rag.py "Sulama vanası en fazla kaç dakika açık kalır?"
 ```
 
-Kendi UTF-8 metin dosyanızı kullanmak için: `python create_vector_db.py dosyam.txt`
+Kendi dosyanla denemek için: `python create_vector_db.py dosyam.txt`
 
-Doküman parçaları ve sorular Google API'sine gönderilir; gizli dokümanlarla kullanmayın.
+Doküman ve sorular Google'a gönderiliyor, gizli belgelerle kullanma.
 
-## İlk sürüme göre değişiklikler
+## Eksikler
 
-- Workshop'ta kullanılan doküman ve ondan üretilen indeks bu depoya konmadı; yerine kurgusal örnek doküman yazıldı.
-- Doküman artık Python değişkeninden değil, metin dosyasından okunuyor.
-- Soru kodda sabit değil, komut satırından alınıyor. `rag.py` içe aktarıldığında artık soru çalıştırmıyor.
-- Araç adı ve açıklamaları yeni dokümana göre güncellendi.
-
-Parça boyutu, modeller, istem (prompt) ve getirilen parça sayısı değişmedi.
-
-## Sonuçlar
-
-Cevap doğruluğu için ölçüm yapılmadı.
-
-## Sınırlılıklar
-
-- Tek bir düz metin dosyasıyla çalışır; PDF desteği yoktur.
-- Sohbet geçmişi tutulmaz, cevapta kaynak parça gösterilmez.
-- `tools.py` yalnızca araçları tanımlar; bunları seçip çağıran bir ajan henüz yoktur.
-- FAISS indeksi pickle ile yüklenir. Yalnızca kendi oluşturduğunuz `faiss_index` klasörünü kullanın.
+- Sadece düz metin dosyası okuyor, PDF desteği yok.
+- Önceki soruları hatırlamıyor.
+- Cevapların doğruluğunu ölçmedim.

@@ -1,0 +1,31 @@
+YAPRAK-7 SERA İKLİM KONTROL ÜNİTESİ - ÖRNEK TEKNİK DOKÜMAN
+
+UYARI: Bu doküman tamamen kurgusaldır. Yalnızca bu projedeki RAG akışını denemek için yazılmıştır. Böyle bir ürün yoktur; değerler gerçek bir cihazda veya tasarımda kullanılamaz.
+
+1. GENEL TANIM
+
+Yaprak-7, küçük seralarda sıcaklığı, hava nemini ve toprak nemini izleyen hayali bir kontrol ünitesidir. Ünite; bir ana kart, dört sensör girişi ve iki röle çıkışından oluşur. Birinci röle sulama vanasını, ikinci röle havalandırma fanını kontrol eder.
+
+2. ÖLÇÜM ARALIKLARI
+
+Ortam sıcaklığı 0 °C ile 50 °C arasında ölçülür. Hava nemi ölçüm aralığı yüzde 10 ile yüzde 90 arasındadır. Sensörler her 30 saniyede bir okunur ve ekranda son 5 okumanın ortalaması gösterilir.
+
+3. SULAMA AYARLARI
+
+Toprak nemi yüzde 35 değerinin altına düştüğünde sulama vanası açılır. Vana en fazla 8 dakika açık kalır. İki sulama arasında en az 45 dakika beklenir. Su deposu boş uyarısı varken sulama başlatılmaz.
+
+4. HAVALANDIRMA
+
+Sera içi sıcaklık 28 °C değerini geçtiğinde fan çalışır. Sıcaklık 24 °C değerinin altına indiğinde fan durur. Fan gece modunda yarı hızda çalıştırılır.
+
+5. ALARM EŞİKLERİ
+
+Sıcaklık 3 °C değerinin altına inerse don alarmı verilir. Sıcaklık 40 °C değerini aşarsa aşırı ısınma alarmı verilir. Bir sensörden 2 dakika boyunca veri alınamazsa sensör arızası alarmı oluşur. Alarmlar ekrandaki onay düğmesiyle susturulur.
+
+6. GÜÇ BESLEMESİ
+
+Ünite 12 V doğru akımla çalışır. Yedek pil, elektrik kesintisinde yalnızca saat bilgisini ve ayarları korur; röleler kesinti boyunca kapalı kalır.
+
+7. BAKIM
+
+Toprak nemi sensörleri ayda bir temizlenir. Hava nemi sensörü 12 ayda bir kalibre edilir. Kalibrasyondan sonra ünite yeniden başlatılır.
